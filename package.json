@@ -1,0 +1,57 @@
+{
+  "name": "spyxot",
+  "version": "0.1.0",
+  "description": "Turn a folder of screenshots into review rounds: did each fix land, and did anything else change or go missing?",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "spyxot": "dist/cli/main.js"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "agent",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/postbuild.mjs && node scripts/gen-schemas.mjs && npm run build:ui",
+    "schemas": "node scripts/gen-schemas.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p ui/tsconfig.json",
+    "test": "vitest run",
+    "test:dogfood": "vitest run test/dogfood.test.ts",
+    "build:ui": "tsc -p ui/tsconfig.json && vite build --config ui/vite.config.ts",
+    "dev:ui": "vite --config ui/vite.config.ts",
+    "test:e2e": "playwright test -c test/e2e/playwright.config.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "dockview-react": "^8.11.0",
+    "hono": "^4.13.23",
+    "picomatch": "^4.0.7",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
+    "@fontsource-variable/unbounded": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/silkscreen": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "@types/picomatch": "^4.0.3",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "zustand": "^5.1.0"
+  }
+}

@@ -1,0 +1,156 @@
+/* spyxot "retro desk" tokens. Shared by the app and the design-system page.
+   Themes: day/light (pastel) and night/dark (dusk). */
+
+/* ---------- 1. raw palette (never use these directly in components) ---------- */
+:root {
+  --c-ink: #1b1a24;
+  --c-paper: #ffffff;
+  --c-cream: #fdf2e9;
+  --c-butter: #f3f27c;
+  --c-blush: #f4bfd3;
+  --c-bubblegum: #e38bb7;
+  --c-hot: #ff6f9c;
+  --c-sky: #86c4da;
+  --c-cornflower: #5b7ef0;
+  --c-lilac: #c6a8f5;
+  --c-mint: #a3e6c4;
+  --c-haze: #a9b5d8;
+
+  --c-night-0: #17152a;
+  --c-night-1: #221f3a;
+  --c-night-2: #2c2848;
+  --c-night-3: #383359;
+}
+
+/* ---------- 2. scale tokens (theme-independent) ---------- */
+:root {
+  --font-display: "Unbounded Variable", "Unbounded", "Arial Black", sans-serif;
+  --font-pixel: "Silkscreen", "IBM Plex Mono", monospace;
+  --font: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* type scale: 11 / 12 / 13 / 15 / 18 / 24 / 36 */
+  --t-xs: 11px;
+  --t-sm: 12px;
+  --t-md: 13px;
+  --t-lg: 15px;
+  --t-xl: 18px;
+  --t-2xl: 24px;
+  --t-3xl: 36px;
+
+  /* spacing: 4px base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* shape */
+  --bw: 2px; /* the one outline width */
+  --r-sm: 4px;
+  --r-md: 7px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* hard shadows: offset only, never blurred */
+  --off-sm: 2px;
+  --off-md: 4px;
+  --off-lg: 7px;
+
+  --titlebar-h: 30px;
+  --grid: 44px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --step: steps(3, end); /* for "pixel" motion */
+}
+
+/* ---------- 3. semantic tokens: day ---------- */
+:root,
+[data-theme="day"],
+[data-theme="light"] {
+  --ink: var(--c-ink);
+  --desk: linear-gradient(90deg, #f2f49a 0%, #f0c6d2 26%, #e3a0c1 52%, #c8a9cc 76%, #a9b7d9 100%);
+  --desk-grid: rgba(255, 255, 255, 0.42);
+  /* the review canvas: flat and quiet so screenshots carry the colour */
+  --canvas: #f7f1f3;
+  --canvas-grid: rgba(27, 26, 36, 0.055);
+  --surface: var(--c-paper); /* window body: screenshots, text */
+  --chrome: var(--c-cream); /* titlebars, scroll tracks, panels */
+  --chrome-2: #f7e4d8;
+  --hover: #fff7c2;
+  --text: var(--c-ink);
+  --text-2: #4d4a5e;
+  --text-3: #7d7a8f;
+  --on-color: var(--c-ink); /* text on any pastel fill */
+
+  --accent: var(--c-cornflower);
+  --accent-fill: #dbe3ff;
+  --on-accent: #ffffff;
+  --good: #2f9e6a;
+  --good-fill: var(--c-mint);
+  --warn: #9a7a00;
+  --warn-fill: var(--c-butter);
+  --bad: #d83a6b;
+  --bad-fill: #ffc2d3;
+  --idle: #6f6b85;
+  --idle-fill: #e6e1f2;
+
+  /* the three "stack" layers behind a window (older rounds) */
+  --layer-1: var(--c-butter);
+  --layer-2: var(--c-blush);
+  --layer-3: var(--c-sky);
+
+  /* titlebar controls */
+  --ctl-min: var(--c-butter);
+  --ctl-max: var(--c-bubblegum);
+  --ctl-close: var(--c-sky);
+
+  --shadow-ink: var(--c-ink);
+  --focus: var(--c-cornflower);
+  color-scheme: light;
+}
+
+/* ---------- 3b. semantic tokens: night ---------- */
+[data-theme="night"],
+[data-theme="dark"] {
+  --ink: #7a70b8; /* outlines read as lavender lines on dusk; shadows stay near-black */
+  --desk: linear-gradient(90deg, #2d2a52 0%, #3b2552 40%, #42284f 60%, #23305a 100%);
+  --desk-grid: rgba(255, 255, 255, 0.06);
+  --canvas: #1f1c35;
+  --canvas-grid: rgba(255, 255, 255, 0.045);
+  --surface: var(--c-night-1);
+  --chrome: var(--c-night-3);
+  --chrome-2: var(--c-night-2);
+  --hover: #45406a;
+  --text: #f7f1ff;
+  --text-2: #c9c2e0;
+  --text-3: #9690b3;
+  --on-color: var(--c-ink);
+
+  --accent: #8ea6ff;
+  --accent-fill: #34407a;
+  --on-accent: var(--c-ink);
+  --good: #7fe0b0;
+  --good-fill: var(--c-mint);
+  --warn: #f3f27c;
+  --warn-fill: var(--c-butter);
+  --bad: #ff8fb3;
+  --bad-fill: #ff9fbe;
+  --idle: #b4aed0;
+  --idle-fill: #cfc8e6;
+
+  --layer-1: #d9d86a;
+  --layer-2: #d58fae;
+  --layer-3: #6fa9c0;
+
+  --ctl-min: var(--c-butter);
+  --ctl-max: var(--c-bubblegum);
+  --ctl-close: var(--c-sky);
+
+  --shadow-ink: #07060d;
+  --focus: var(--c-butter);
+  color-scheme: dark;
+}
+

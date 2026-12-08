@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "sources": [
+    { "dir": "__SCREENS__", "include": ["**/*.png"] }
+  ],
+  "derive": {
+    "rules": [
+      { "match": "^onboarding/onboarding-ax3-(?<screen>.+)$", "tags": { "flow": "onboarding", "textSize": "ax3" } },
+      { "match": "^onboarding/(?<step>\\d+)-(?<rest>.+)$", "tags": { "flow": "onboarding" } },
+      { "match": "^(?<flow>[^/]+)/(?<rest>.+)$" }
+    ],
+    "vocab": {
+      "theme": ["light", "dark"],
+      "textSize": ["ax3"],
+      "orientation": ["portrait", "landscape"],
+      "aspect": ["1x1", "9x16"]
+    },
+    "defaults": { "state": "default", "theme": "dark", "textSize": "default" }
+  },
+  "screens": {
+    "coach":        { "title": "Coach", "states": ["default", "connecting", "connection-failed", "live-data"] },
+    "drives":       { "title": "Drives", "states": ["default", "empty", "error"] },
+    "drive-detail": { "title": "Drive detail", "states": ["default", "scrolled", "error"] },
+    "faults":       { "title": "Faults", "source": "App/Faults/FaultsView.swift", "states": ["default", "empty", "error"] },
+    "settings":     { "states": ["default", "error"] },
+    "prices":       { "states": ["empty", "filled"] }
+  },
+  "require": [
+    { "for": { "state": "default" }, "tags": { "textSize": "ax3" } }
+  ],
+  "ignore": [
+    { "match": "{app,onboarding}/**", "rects": [{ "x": 0, "y": 0, "w": 1, "h": 0.045 }] }
+  ],
+  "diff": { "pixelTolerance": 0.1, "minorRatio": 0.001 },
+  "aliases": { "app/share-format": "app/share-picker" }
+}

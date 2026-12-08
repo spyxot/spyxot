@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>spyxot · design system</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 6' shape-rendering='crispEdges'%3E%3Cpath d='M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z' fill='%23ff6f9c'/%3E%3C/svg%3E" />
+    <script>
+      try { var t = localStorage.getItem("spyxot.ds.theme") || localStorage.getItem("shotloop.ds.theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <script type="module" src="/src/ds/main.ts"></script>
+    <style>
+      body { margin: 0; min-height: 100vh; }
+      .sec-h h2 { white-space: nowrap; }
+      * { box-sizing: border-box; }
+      h1, h2, h3, p { margin: 0; }
+      .page { max-width: 1180px; margin: 0 auto; padding: 40px 32px 120px; display: grid; gap: 56px; }
+
+      /* header */
+      .head { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: start; }
+      .hero h1 { font-size: clamp(40px, 6vw, 68px); }
+      .hero .lede { max-width: 56ch; font-size: var(--t-lg); color: var(--text-2); margin-top: 14px; }
+      .hero .win-body { padding: 28px 28px 24px; }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .side { display: grid; gap: 22px; justify-items: end; }
+      .nav { width: 230px; }
+      .nav a { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: var(--r-sm); color: var(--text); text-decoration: none; font-size: var(--t-sm); }
+      .nav a:hover { background: var(--hover); }
+      .nav a .n { font: 400 10px/1 var(--font-pixel); color: var(--text-3); width: 18px; }
+      .nav .win-body { padding: 6px; display: grid; }
+
+      /* sections */
+      .sec { display: grid; gap: 18px; scroll-margin-top: 24px; }
+      .sec-h { display: flex; align-items: baseline; gap: 14px; }
+      .sec-h .num { font: 400 12px/1 var(--font-pixel); background: var(--c-butter); color: var(--c-ink); border: var(--bw) solid var(--ink); border-radius: var(--r-sm); padding: 5px 7px; box-shadow: var(--off-sm) var(--off-sm) 0 var(--shadow-ink); }
+      .sec-h h2 { font-size: var(--t-2xl); }
+      .sec-h p { color: var(--text-2); font-size: var(--t-md); }
+      [data-theme="day"] .sec-h h2, [data-theme="day"] .sec-h p { color: var(--c-ink); }
+      .grid { display: grid; gap: 28px; }
+      .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+      .stackv { display: grid; gap: 14px; }
+      .cap { font: 400 10px/1.2 var(--font-pixel); text-transform: uppercase; color: var(--text-3); }
+      .rule { font-size: var(--t-sm); color: var(--text-2); }
+      .rule b { color: var(--text); }
+      .sub { font: 400 var(--t-sm)/1 var(--font-pixel); text-transform: uppercase; color: var(--text-2); margin-bottom: 2px; }
+
+      /* principles */
+      .principle .win-body { display: grid; gap: 10px; }
+      .principle h3 { font-size: var(--t-lg); font-weight: 650; }
+      .principle p { font-size: var(--t-sm); color: var(--text-2); }
+
+      /* swatches */
+      .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 16px; }
+      .sw { border: var(--bw) solid var(--ink); border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--off-md) var(--off-md) 0 var(--shadow-ink); cursor: copy; text-align: left; padding: 0; color: var(--text); }
+      .sw-chip { height: 64px; border-bottom: var(--bw) solid var(--ink); }
+      .sw-meta { padding: 8px 10px; display: grid; gap: 3px; }
+      .sw-name { font: 400 11px/1 var(--font-pixel); }
+      .sw-val { font: 400 11px/1 var(--mono); color: var(--text-3); }
+      table.tokens { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
+      table.tokens th { text-align: left; font: 400 10px/1 var(--font-pixel); text-transform: uppercase; color: var(--text-3); padding: 10px 12px; border-bottom: var(--bw) solid var(--ink); background: var(--chrome); }
+      table.tokens td { padding: 9px 12px; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); vertical-align: middle; }
+      table.tokens tr:last-child td { border-bottom: 0; }
+      table.tokens code { font: 400 12px/1 var(--mono); }
+      .tk { display: inline-block; width: 22px; height: 22px; border: var(--bw) solid var(--ink); border-radius: 4px; vertical-align: middle; }
+      .desk-sample { height: 120px; border: var(--bw) solid var(--ink); border-radius: var(--r-md); }
+
+      /* type */
+      .spec { display: grid; grid-template-columns: 170px 1fr; gap: 18px; align-items: baseline; padding: 14px 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+      .spec:last-child { border-bottom: 0; }
+      .spec .cap { line-height: 1.5; }
+      .scale { display: grid; gap: 10px; }
+      .scale div { display: flex; align-items: baseline; gap: 16px; }
+      .scale .cap { width: 70px; flex: none; }
+
+      /* shape */
+      .shape-demo { display: grid; place-items: center; height: 92px; border: var(--bw) solid var(--ink); background: var(--surface); color: var(--text-2); font: 400 10px/1 var(--font-pixel); text-transform: uppercase; }
+
+      /* fake screenshot */
+      .screen { position: relative; aspect-ratio: 4 / 3; background: #fff; overflow: hidden; }
+      .screen .s-nav { height: 11%; background: #eef0f6; border-bottom: 1px solid #dde0ea; display: flex; align-items: center; gap: 6%; padding: 0 6%; }
+      .screen .s-nav i { height: 18%; width: 14%; background: #c9cddb; border-radius: 3px; }
+      .screen .s-nav i:first-child { width: 9%; background: #5b7ef0; height: 34%; border-radius: 50%; aspect-ratio: 1; }
+      .screen .s-body { padding: 7% 7%; display: grid; gap: 7%; }
+      .screen .s-h { height: 9%; min-height: 9px; width: 55%; background: #2b2d3a; border-radius: 3px; }
+      .screen .s-p { height: 5px; background: #d9dce6; border-radius: 3px; }
+      .screen .s-p.w7 { width: 70%; }
+      .screen .s-card { height: 52px; border: 1px solid #e1e4ec; border-radius: 6px; background: #f7f8fb; }
+      .screen .s-btn { width: 34%; height: 14px; border-radius: 4px; background: #5b7ef0; }
+      .screen.is-empty .s-body > :not(.s-h) { display: none; }
+
+      .shot-foot { display: flex; align-items: center; gap: 8px; }
+      .shot-foot .mono { font: 400 11px/1 var(--mono); color: var(--text-2); }
+
+      /* app sketch */
+      .app-sketch { display: grid; grid-template-rows: auto 1fr; height: 600px; }
+      .topbar { display: flex; align-items: center; gap: 12px; padding: 0 14px; height: 52px; background: var(--chrome); border-bottom: var(--bw) solid var(--ink); }
+      .brand { display: flex; align-items: center; gap: 8px; font: 850 16px/1 var(--font-display); letter-spacing: -0.02em; }
+      .brand svg { width: 22px; height: 22px; }
+      .sketch-main { flex: 1; display: grid; grid-template-columns: 1fr 320px; min-height: 0; }
+      .sketch-canvas { position: relative; padding: 28px; overflow: hidden; border-right: var(--bw) solid var(--ink); }
+      .sketch-canvas .toolbar { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; }
+      .sketch-panel { background: var(--surface); display: grid; grid-template-rows: auto 1fr auto; min-height: 0; }
+      .panel-h { padding: 12px 14px; border-bottom: var(--bw) solid var(--ink); display: flex; align-items: center; gap: 8px; background: var(--chrome); }
+      .panel-h h3 { font: 400 var(--t-sm)/1 var(--font-pixel); text-transform: uppercase; }
+      .panel-list { padding: 12px; display: grid; gap: 10px; align-content: start; overflow: auto; }
+      .panel-foot { padding: 12px; border-top: var(--bw) solid var(--ink); display: grid; gap: 10px; background: var(--chrome); }
+      .canvas-shots { display: flex; gap: 40px; align-items: flex-start; }
+      .canvas-shots .win { width: 230px; }
+
+      /* empty state */
+      .empty { display: grid; justify-items: center; text-align: center; gap: 14px; padding: 30px 18px; }
+      .empty h3 { font-size: var(--t-xl); }
+      .empty p { max-width: 36ch; color: var(--text-2); font-size: var(--t-sm); }
+
+      /* stickers */
+      .stickers { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px; }
+      .sticker { display: grid; justify-items: center; gap: 10px; }
+      .sticker svg { width: 52px; height: 52px; }
+      .circle-badge { width: 72px; height: 72px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; box-shadow: var(--off-sm) var(--off-sm) 0 var(--shadow-ink); color: var(--c-ink); }
+      .circle-badge svg { width: 36px; height: 36px; }
+      .love { font: 900 19px/0.8 var(--font-display); text-align: center; }
+      .icons { display: flex; flex-wrap: wrap; gap: 10px; }
+      .icons span { display: grid; place-items: center; width: 40px; height: 40px; border: var(--bw) solid var(--ink); border-radius: var(--r-sm); background: var(--surface); color: var(--text); }
+      .icons svg { width: 18px; height: 18px; }
+
+      /* do / dont */
+      .dd h3 { display: flex; align-items: center; gap: 8px; font: 400 var(--t-sm)/1 var(--font-pixel); text-transform: uppercase; }
+      .dd ul { margin: 12px 0 0; padding-left: 18px; display: grid; gap: 8px; font-size: var(--t-sm); color: var(--text-2); }
+
+      .deco { position: absolute; pointer-events: none; }
+      .deco svg { width: 100%; height: 100%; }
+      .rel { position: relative; }
+
+      @media (max-width: 900px) {
+        .head, .g2, .g3, .g4, .sketch-main { grid-template-columns: 1fr; }
+        .side { justify-items: start; }
+        .sketch-panel { display: none; }
+      }
+    </style>
+  </head>
+  <body class="rt rt-desk">
+    <!-- icon sprite: 24px grid, 2px ink strokes, square caps -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-min" viewBox="0 0 8 8"><path d="M1 4h6" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-max" viewBox="0 0 8 8"><circle cx="4" cy="4" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+        <symbol id="i-x" viewBox="0 0 8 8"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="3"/></symbol>
+        <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.5L9 20z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+        <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-1.5V4a1.5 1.5 0 013 0v6m0-4.5a1.5 1.5 0 013 0V12m0-3.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1.5a6 6 0 01-5-2.7L4.6 15a1.6 1.6 0 012.6-1.9L8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 2.6"/></symbol>
+        <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3v18" stroke="currentColor" stroke-width="2.2"/><path d="M12 5h7.5v14H12z" fill="currentColor" opacity=".35"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+        <symbol id="i-flow" viewBox="0 0 24 24"><rect x="2.5" y="8" width="6" height="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15.5" y="3" width="6" height="7" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15.5" y="14" width="6" height="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 12h3.5V6.5h3.5M12 12v5.5h3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+        <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="3"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+        <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="currentColor" stroke-width="2.6"/><rect x="10.7" y="16.3" width="2.6" height="2.6" fill="currentColor"/></symbol>
+        <symbol id="i-ghost" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0114 0v11l-2.3-2-2.4 2-2.3-2-2.3 2-2.4-2z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="8.5" y="9" width="2.5" height="3" fill="currentColor"/><rect x="13" y="9" width="2.5" height="3" fill="currentColor"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 4h18v12H10l-5 4v-4H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2.2"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 48 40"><path d="M3 7h15l4 5h23v25H3z" fill="#f3f27c" stroke="#1b1a24" stroke-width="2.5" stroke-linejoin="round"/><path d="M3 15h42" stroke="#1b1a24" stroke-width="2.5"/><polygon transform="translate(14 14) scale(.85)" points="12.0,0.5 13.6,8.1 20.1,3.9 15.9,10.4 23.5,12.0 15.9,13.6 20.1,20.1 13.6,15.9 12.0,23.5 10.4,15.9 3.9,20.1 8.1,13.6 0.5,12.0 8.1,10.4 3.9,3.9 10.4,8.1" fill="#e38bb7" stroke="#1b1a24" stroke-width="1.4"/></symbol>
+        <symbol id="i-floppy" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="4" fill="#5b7ef0" stroke="#1b1a24" stroke-width="2.5"/><rect x="11" y="3" width="17" height="11" fill="#a9b5d8" stroke="#1b1a24" stroke-width="2.5"/><rect x="22" y="5.5" width="3.5" height="6" fill="#1b1a24"/><rect x="8" y="20" width="24" height="14" rx="1" fill="#fff" stroke="#1b1a24" stroke-width="2.5"/><path d="M12 25c2-1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 4 0M12 29c2-1.5 4 1.5 6 0s4 1.5 6 0 4 1.5 4 0" fill="none" stroke="#1b1a24" stroke-width="1.6"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 7 6"><path d="M1 0h2v1H1zM4 0h2v1H4zM0 1h7v2H0zM1 3h5v1H1zM2 4h3v1H2zM3 5h1v1H3z" fill="currentColor" shape-rendering="crispEdges"/></symbol>
+        <symbol id="i-star8" viewBox="0 0 24 24"><polygon points="12.0,0.5 13.6,8.1 20.1,3.9 15.9,10.4 23.5,12.0 15.9,13.6 20.1,20.1 13.6,15.9 12.0,23.5 10.4,15.9 3.9,20.1 8.1,13.6 0.5,12.0 8.1,10.4 3.9,3.9 10.4,8.1" fill="currentColor" stroke="#1b1a24" stroke-width="1.3" stroke-linejoin="round"/></symbol>
+        <symbol id="i-star4" viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12 16 13 13 16 12 23 11 16 8 13 1 12 8 11 11 8 12 1z" fill="currentColor" stroke="#1b1a24" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+        <symbol id="i-cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="#1b1a24" stroke-width="5.5" stroke-linecap="round"/><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+        <symbol id="i-smile" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="currentColor" stroke="#1b1a24" stroke-width="2.6"/><path d="M12 11l3 4-3 1 3 4M25 11l3 4-3 1 3 4" fill="none" stroke="#1b1a24" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.5 24c3 6 16 6 19 0" fill="none" stroke="#1b1a24" stroke-width="2.6" stroke-linecap="round"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1" fill="#c6a8f5" stroke="#1b1a24" stroke-width="2"/><path d="M3 6l9 7 9-7M3 18l7-6M21 18l-7-6" fill="none" stroke="#1b1a24" stroke-width="2"/></symbol>
+        <symbol id="i-logo" viewBox="0 0 24 24"><rect x="5" y="5" width="16" height="16" rx="2" fill="#5b7ef0" stroke="#1b1a24" stroke-width="2"/><rect x="2" y="2" width="16" height="16" rx="2" fill="#f3f27c" stroke="#1b1a24" stroke-width="2"/><path d="M2 6.5h16" stroke="#1b1a24" stroke-width="2"/><path d="M6 12.5l2.5 2.5 4.5-5" fill="none" stroke="#1b1a24" stroke-width="2.2"/></symbol>
+      </defs>
+    </svg>
+
+    <main class="page">
+      <!-- ============ HEADER ============ -->
+      <header class="head">
+        <div class="stack hero" style="--stack-n: 3">
+          <div class="sheet"></div><div class="sheet"></div><div class="sheet"></div>
+          <div class="win">
+            <div class="win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span class="win-title">design-system.html</span>
+              <span class="win-ctls">
+                <button class="win-ctl" aria-label="Minimise"><svg><use href="#i-min"/></svg></button>
+                <button class="win-ctl max" aria-label="Maximise"><svg><use href="#i-max"/></svg></button>
+                <button class="win-ctl close" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+              </span>
+            </div>
+            <div class="win-body rel">
+              <p class="cap" style="margin-bottom:14px">spyxot · v0.1 · retro desk</p>
+              <h1 class="rt-display">retro<br />desk</h1>
+              <p class="lede">The visual language for spyxot. Every surface is a little desktop window: ink outline, hard shadow, pastel chrome, white inside. The chrome is playful so the screenshots can stay serious.</p>
+              <div class="hero-meta">
+                <span class="badge good"><svg><use href="#i-check"/></svg>fixed</span>
+                <span class="badge warn">changed</span>
+                <span class="badge bad">missing</span>
+                <span class="badge">unchanged</span>
+              </div>
+              <span class="deco" style="right:26px;top:22px;width:56px;height:56px;color:var(--c-cornflower)"><svg><use href="#i-star8"/></svg></span>
+              <span class="deco" style="right:96px;top:70px;width:22px;height:22px;color:var(--c-hot)"><svg><use href="#i-star4"/></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="seg" data-theme-seg role="group" aria-label="Theme">
+            <button data-set-theme="day" aria-pressed="true"><svg width="14" height="14"><use href="#i-sun"/></svg>Day</button>
+            <button data-set-theme="night" aria-pressed="false"><svg width="14" height="14"><use href="#i-moon"/></svg>Night</button>
+          </div>
+          <nav class="win e2 nav" aria-label="Sections">
+            <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">contents</span></div>
+            <div class="win-body">
+              <a href="#principles"><span class="n">01</span>Principles</a>
+              <a href="#color"><span class="n">02</span>Colour</a>
+              <a href="#type"><span class="n">03</span>Type</a>
+              <a href="#shape"><span class="n">04</span>Shape &amp; depth</a>
+              <a href="#window"><span class="n">05</span>The window</a>
+              <a href="#controls"><span class="n">06</span>Controls</a>
+              <a href="#status"><span class="n">07</span>Status</a>
+              <a href="#feedback"><span class="n">08</span>Feedback</a>
+              <a href="#review"><span class="n">09</span>Review parts</a>
+              <a href="#app"><span class="n">10</span>Put together</a>
+              <a href="#stickers"><span class="n">11</span>Icons &amp; stickers</a>
+              <a href="#rules"><span class="n">12</span>Do / don't</a>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- ============ 01 PRINCIPLES ============ -->
+      <section class="sec" id="principles">
+        <div class="sec-h"><span class="num">01</span><h2 class="rt-display">principles</h2></div>
+        <div class="grid g4">
+          <article class="win e2 principle"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">window.exe</span></div>
+            <div class="win-body"><h3>Everything is a window</h3><p>Panels, menus, toasts and screenshots share one frame: a titlebar, a 2px ink outline and a hard shadow. Learn it once, read it everywhere.</p></div></article>
+          <article class="win e2 principle"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">ink.exe</span></div>
+            <div class="win-body"><h3>Ink, never blur</h3><p>Depth is an offset shadow in solid ink, never a soft blur. Pressed things move into their shadow. Nothing glows.</p></div></article>
+          <article class="win e2 principle"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">pastel.exe</span></div>
+            <div class="win-body"><h3>Pastel outside, white inside</h3><p>Colour lives on the desk and the chrome. Window bodies stay white so a screenshot is always shown true and never tinted.</p></div></article>
+          <article class="win e2 principle"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">label.exe</span></div>
+            <div class="win-body"><h3>Colour plus a word</h3><p>State is a filled badge <em>and</em> a label: fixed, changed, missing. Colour alone never carries meaning, so it holds up for colour-blind reviewers.</p></div></article>
+        </div>
+      </section>
+
+      <!-- ============ 02 COLOUR ============ -->
+      <section class="sec" id="color">
+        <div class="sec-h"><span class="num">02</span><h2 class="rt-display">colour</h2><p>Click a swatch to copy its token.</p></div>
+        <div class="win">
+          <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">palette.pal</span>
+            <span class="win-ctls"><span class="win-ctl"><svg><use href="#i-min"/></svg></span><span class="win-ctl max"><svg><use href="#i-max"/></svg></span><span class="win-ctl close"><svg><use href="#i-x"/></svg></span></span></div>
+          <div class="win-body stackv" style="gap:22px">
+            <p class="sub">Raw palette</p>
+            <div class="swatches">
+              <button class="sw" data-token="--c-ink"><div class="sw-chip" style="background:#1b1a24"></div><div class="sw-meta"><span class="sw-name">ink</span><span class="sw-val">#1B1A24</span></div></button>
+              <button class="sw" data-token="--c-paper"><div class="sw-chip" style="background:#fff"></div><div class="sw-meta"><span class="sw-name">paper</span><span class="sw-val">#FFFFFF</span></div></button>
+              <button class="sw" data-token="--c-cream"><div class="sw-chip" style="background:#fdf2e9"></div><div class="sw-meta"><span class="sw-name">cream</span><span class="sw-val">#FDF2E9</span></div></button>
+              <button class="sw" data-token="--c-butter"><div class="sw-chip" style="background:#f3f27c"></div><div class="sw-meta"><span class="sw-name">butter</span><span class="sw-val">#F3F27C</span></div></button>
+              <button class="sw" data-token="--c-blush"><div class="sw-chip" style="background:#f4bfd3"></div><div class="sw-meta"><span class="sw-name">blush</span><span class="sw-val">#F4BFD3</span></div></button>
+              <button class="sw" data-token="--c-bubblegum"><div class="sw-chip" style="background:#e38bb7"></div><div class="sw-meta"><span class="sw-name">bubblegum</span><span class="sw-val">#E38BB7</span></div></button>
+              <button class="sw" data-token="--c-hot"><div class="sw-chip" style="background:#ff6f9c"></div><div class="sw-meta"><span class="sw-name">hot</span><span class="sw-val">#FF6F9C</span></div></button>
+              <button class="sw" data-token="--c-lilac"><div class="sw-chip" style="background:#c6a8f5"></div><div class="sw-meta"><span class="sw-name">lilac</span><span class="sw-val">#C6A8F5</span></div></button>
+              <button class="sw" data-token="--c-cornflower"><div class="sw-chip" style="background:#5b7ef0"></div><div class="sw-meta"><span class="sw-name">cornflower</span><span class="sw-val">#5B7EF0</span></div></button>
+              <button class="sw" data-token="--c-sky"><div class="sw-chip" style="background:#86c4da"></div><div class="sw-meta"><span class="sw-name">sky</span><span class="sw-val">#86C4DA</span></div></button>
+              <button class="sw" data-token="--c-mint"><div class="sw-chip" style="background:#a3e6c4"></div><div class="sw-meta"><span class="sw-name">mint</span><span class="sw-val">#A3E6C4</span></div></button>
+              <button class="sw" data-token="--c-haze"><div class="sw-chip" style="background:#a9b5d8"></div><div class="sw-meta"><span class="sw-name">haze</span><span class="sw-val">#A9B5D8</span></div></button>
+            </div>
+
+            <div class="grid g2" style="align-items:start">
+              <div class="stackv">
+                <p class="sub">Semantic tokens: use these in components</p>
+                <div class="win e1"><table class="tokens">
+                  <thead><tr><th></th><th>token</th><th>role</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="tk" style="background:var(--surface)"></span></td><td><code>--surface</code></td><td>Window body. Screenshots, text.</td></tr>
+                    <tr><td><span class="tk" style="background:var(--chrome)"></span></td><td><code>--chrome</code></td><td>Titlebars, panels, scroll tracks.</td></tr>
+                    <tr><td><span class="tk" style="background:var(--hover)"></span></td><td><code>--hover</code></td><td>Hover and focused field fill.</td></tr>
+                    <tr><td><span class="tk" style="background:var(--ink)"></span></td><td><code>--ink</code></td><td>Every outline and hard shadow.</td></tr>
+                    <tr><td><span class="tk" style="background:var(--accent)"></span></td><td><code>--accent</code></td><td>Primary action, selection, focus ring.</td></tr>
+                    <tr><td><span class="tk" style="background:var(--text-2)"></span></td><td><code>--text-2 / -3</code></td><td>Secondary and tertiary text.</td></tr>
+                  </tbody></table></div>
+              </div>
+              <div class="stackv">
+                <p class="sub">Status: fill + label, ink text on top</p>
+                <div class="win e1"><table class="tokens">
+                  <thead><tr><th></th><th>token</th><th>means</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="tk" style="background:var(--good-fill)"></span></td><td><code>--good-fill</code></td><td><span class="badge good">fixed</span> the note is resolved</td></tr>
+                    <tr><td><span class="tk" style="background:var(--warn-fill)"></span></td><td><code>--warn-fill</code></td><td><span class="badge warn">changed</span> pixels moved, check it</td></tr>
+                    <tr><td><span class="tk" style="background:var(--bad-fill)"></span></td><td><code>--bad-fill</code></td><td><span class="badge bad">missing</span> state or screen gone</td></tr>
+                    <tr><td><span class="tk" style="background:var(--idle-fill)"></span></td><td><code>--idle-fill</code></td><td><span class="badge">same</span> nothing changed</td></tr>
+                    <tr><td><span class="tk" style="background:var(--accent-fill)"></span></td><td><code>--accent-fill</code></td><td><span class="badge accent">new</span> first time seen</td></tr>
+                  </tbody></table></div>
+              </div>
+            </div>
+
+            <div class="stackv">
+              <p class="sub">The desk: background for this page, onboarding and empty screens</p>
+              <div class="desk-sample rt-desk"></div>
+              <p class="rule"><code>.rt-desk</code>: a left-to-right butter → blush → bubblegum → haze gradient with a 44px white grid. In night it turns to dusk indigo. The review canvas does <b>not</b> use it: there it is flat <code>--canvas</code> with a faint grid, and screenshots get a 1.5px outline with no resting shadow, so the screens carry the colour.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 TYPE ============ -->
+      <section class="sec" id="type">
+        <div class="sec-h"><span class="num">03</span><h2 class="rt-display">type</h2><p>Four families, each with one job.</p></div>
+        <div class="win">
+          <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">fonts.ttf</span></div>
+          <div class="win-body">
+            <div class="spec"><span class="cap">Display<br />Unbounded 850<br />--font-display</span><span class="rt-display" style="font-size:40px">computer</span></div>
+            <div class="spec"><span class="cap">Pixel<br />Silkscreen<br />--font-pixel</span><span class="rt-pixel" style="font-size:16px">Files · Images · Loading... · round 3</span></div>
+            <div class="spec"><span class="cap">Body<br />IBM Plex Sans<br />--font</span><span style="font-size:15px">Login button overlaps the keyboard on small screens. Fixed in round 3; the error state is still missing.</span></div>
+            <div class="spec"><span class="cap">Data<br />IBM Plex Mono<br />--mono</span><span class="mono" style="font:400 13px var(--mono)">checkout/empty@2x.png · 1179×2556 · Δ 3.2%</span></div>
+            <div class="spec"><span class="cap">Scale</span>
+              <div class="scale">
+                <div><span class="cap">3xl · 36</span><span class="rt-display" style="font-size:36px">rounds</span></div>
+                <div><span class="cap">2xl · 24</span><span class="rt-display" style="font-size:24px">section title</span></div>
+                <div><span class="cap">xl · 18</span><span style="font-size:18px;font-weight:650">Panel heading</span></div>
+                <div><span class="cap">lg · 15</span><span style="font-size:15px">Lead text and dialog body</span></div>
+                <div><span class="cap">md · 13</span><span style="font-size:13px">Default UI text, buttons, notes</span></div>
+                <div><span class="cap">sm · 12</span><span style="font-size:12px">Secondary UI, chips</span></div>
+                <div><span class="cap">xs · 11</span><span style="font-size:11px">Meta, timestamps, pixel labels</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="win-foot"><span><b>Display</b> only for page titles, empty states and the brand, never under 18px. <b>Pixel</b> only for short uppercase labels (titlebars, badges, kbd), never for sentences.</span></div>
+        </div>
+      </section>
+
+      <!-- ============ 04 SHAPE ============ -->
+      <section class="sec" id="shape">
+        <div class="sec-h"><span class="num">04</span><h2 class="rt-display">shape</h2><p>One outline width, three shadow offsets, 4px spacing.</p></div>
+        <div class="grid g4">
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-sm)">r-sm · 4</div><p class="rule">Fields, chips, toolbar buttons, kbd.</p></div>
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-md)">r-md · 7</div><p class="rule">Windows, menus, toasts, notes.</p></div>
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-lg)">r-lg · 10</div><p class="rule">Floating toolbars.</p></div>
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-pill)">pill</div><p class="rule">Buttons, badges, segmented, progress.</p></div>
+        </div>
+        <div class="grid g4">
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-md)">e0 · flat</div><p class="rule">Inside another window.</p></div>
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-md);box-shadow:2px 2px 0 var(--shadow-ink)">e1 · 2px</div><p class="rule">Small things: chips on, small buttons, notes.</p></div>
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-md);box-shadow:4px 4px 0 var(--shadow-ink)">e2 · 4px</div><p class="rule">Buttons, menus, toasts, toolbar.</p></div>
+          <div class="stackv"><div class="shape-demo" style="border-radius:var(--r-md);box-shadow:7px 7px 0 var(--shadow-ink)">e3 · 7px</div><p class="rule">Top-level windows and screenshots.</p></div>
+        </div>
+        <div class="win e1"><div class="win-body row" style="gap:10px">
+          <span class="cap">spacing</span>
+          <span style="width:4px;height:24px;background:var(--c-hot);border:2px solid var(--ink)"></span><span class="cap">4</span>
+          <span style="width:8px;height:24px;background:var(--c-hot);border:2px solid var(--ink)"></span><span class="cap">8</span>
+          <span style="width:12px;height:24px;background:var(--c-hot);border:2px solid var(--ink)"></span><span class="cap">12</span>
+          <span style="width:16px;height:24px;background:var(--c-hot);border:2px solid var(--ink)"></span><span class="cap">16</span>
+          <span style="width:24px;height:24px;background:var(--c-hot);border:2px solid var(--ink)"></span><span class="cap">24</span>
+          <span style="width:32px;height:24px;background:var(--c-hot);border:2px solid var(--ink)"></span><span class="cap">32</span>
+          <span style="width:48px;height:24px;background:var(--c-hot);border:2px solid var(--ink)"></span><span class="cap">48</span>
+          <span class="spacer" style="flex:1"></span>
+          <span class="rule">Outline is always <code>--bw: 2px</code>. Hairlines only inside tables, dashed.</span>
+        </div></div>
+      </section>
+
+      <!-- ============ 05 WINDOW ============ -->
+      <section class="sec" id="window">
+        <div class="sec-h"><span class="num">05</span><h2 class="rt-display">the window</h2><p>The one container. Everything else is built from it.</p></div>
+        <div class="grid g3" style="align-items:start">
+          <div class="stackv">
+            <div class="win">
+              <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">titlebar · title</span>
+                <span class="win-ctls"><button class="win-ctl" aria-label="Minimise"><svg><use href="#i-min"/></svg></button><button class="win-ctl max" aria-label="Maximise"><svg><use href="#i-max"/></svg></button><button class="win-ctl close" aria-label="Close"><svg><use href="#i-x"/></svg></button></span></div>
+              <div class="win-body" style="min-height:120px"><p class="rule">Body: <code>--surface</code>, 16px padding.</p></div>
+              <div class="win-foot">foot · meta, counts, actions</div>
+            </div>
+            <p class="rule"><b>Anatomy.</b> Dots left, controls right. Controls are real buttons only when they do something; otherwise drop them.</p>
+          </div>
+
+          <div class="stackv">
+            <div class="stack">
+              <div class="sheet"></div><div class="sheet"></div><div class="sheet"></div>
+              <div class="win">
+                <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">round 4 of 4</span></div>
+                <div class="win-body" style="min-height:120px"><p class="rule">Sheets behind = earlier rounds. Butter, blush, sky, in that order. Max three sheets; past that, show a count.</p></div>
+              </div>
+            </div>
+            <p class="rule"><b>Stacked.</b> Use for a screen with history. It is the visual for "rounds".</p>
+          </div>
+
+          <div class="stackv">
+            <div class="win is-active">
+              <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">selected</span><span class="badge accent">active</span></div>
+              <div class="win-body tint-sky" style="min-height:120px"><p class="rule" style="color:var(--c-ink)">Tinted body (<code>.tint-sky</code>) for decorative windows only, never behind a screenshot.</p></div>
+            </div>
+            <p class="rule"><b>Active.</b> 3px accent ring outside the outline, shadow stays.</p>
+          </div>
+        </div>
+
+        <div class="grid g2">
+          <div class="win" style="max-width:520px">
+            <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">error</span><span class="win-ctls"><button class="win-ctl close" aria-label="Close"><svg><use href="#i-x"/></svg></button></span></div>
+            <div class="win-body" style="display:grid;grid-template-columns:auto 1fr;gap:16px">
+              <span class="icon-tile lg" style="--tile:var(--bad-fill)"><svg><use href="#i-warn"/></svg></span>
+              <div class="stackv" style="gap:8px">
+                <h3 class="rt-display" style="font-size:20px">screen missing</h3>
+                <p style="color:var(--text-2)"><b style="color:var(--text)">checkout/error</b> was in round 3 but isn't in round 4. Was it removed on purpose?</p>
+                <div class="row" style="margin-top:8px;gap:12px"><button class="btn btn-bad">Mark as removed</button><button class="btn">Keep waiting</button></div>
+              </div>
+            </div>
+          </div>
+          <div class="stackv">
+            <p class="rule"><b>Dialog.</b> A window with one icon tile, a display title (≤ 3 words, lowercase), one sentence, and at most two buttons. The primary action sits first.</p>
+            <p class="rule"><b>Scrolling.</b> Scrollable bodies use <code>.rt-scroll</code>: a 16px chunky bar with an ink thumb and cream track, like the reference windows.</p>
+            <div class="win e2" style="height:140px"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">log.txt</span></div>
+              <div class="win-body rt-scroll mono" style="font:400 12px/1.7 var(--mono);color:var(--text-2)">round 4 · 12:03 captured 38 shots<br />round 4 · 12:03 compared to round 3<br />3 fixed · 2 changed · 1 missing<br />note #4 reopened<br />note #7 resolved<br />round 3 · 10:41 captured 37 shots<br />round 2 · 09:12 captured 35 shots<br />round 1 · 08:55 captured 30 shots</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 CONTROLS ============ -->
+      <section class="sec" id="controls">
+        <div class="sec-h"><span class="num">06</span><h2 class="rt-display">controls</h2><p>Hover lifts 1px, press sinks into the shadow.</p></div>
+        <div class="grid g2" style="align-items:start">
+          <div class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">buttons</span></div>
+            <div class="win-body stackv" style="gap:20px">
+              <div class="row"><button class="btn btn-primary"><svg><use href="#i-camera"/></svg>New round</button><button class="btn">Compare</button><button class="btn btn-lilac">enter</button><button class="btn btn-good"><svg><use href="#i-check"/></svg>Resolve</button><button class="btn btn-bad">Reopen</button></div>
+              <div class="row"><button class="btn btn-sm btn-primary">Save note</button><button class="btn btn-sm">Cancel</button><button class="btn btn-sm btn-ghost">Skip</button><button class="btn btn-icon" aria-label="Add"><svg><use href="#i-plus"/></svg></button><button class="btn btn-icon btn-sm btn-ghost" aria-label="Close"><svg><use href="#i-close"/></svg></button></div>
+              <div class="row"><button class="btn is-pressed">Pressed</button><button class="btn" disabled>Disabled</button><span class="cap">focus: tab here →</span><button class="btn btn-sm">Focus me</button></div>
+              <p class="rule"><b>One primary per window.</b> Primary is cornflower; everything else is white. Colour fills (<code>good</code>, <code>bad</code>, <code>lilac</code>) only when the action <em>is</em> that state.</p>
+            </div></div>
+
+          <div class="stackv" style="gap:28px">
+            <div class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">toolbar · segmented · chips</span></div>
+              <div class="win-body stackv" style="gap:20px">
+                <div class="toolbar" data-radio role="toolbar" aria-label="Tools">
+                  <button class="tbtn is-on" aria-label="Select"><svg><use href="#i-cursor"/></svg></button>
+                  <button class="tbtn" aria-label="Pan"><svg><use href="#i-hand"/></svg></button>
+                  <span class="toolbar-sep"></span>
+                  <button class="tbtn" aria-label="Pin"><svg><use href="#i-pin"/></svg></button>
+                  <button class="tbtn" aria-label="Box"><svg><use href="#i-box"/></svg></button>
+                  <span class="toolbar-sep"></span>
+                  <button class="tbtn" aria-label="Compare"><svg><use href="#i-compare"/></svg></button>
+                  <button class="tbtn" aria-label="Zoom"><svg><use href="#i-zoom"/></svg></button>
+                </div>
+                <div class="seg" role="group" aria-label="View">
+                  <button aria-pressed="true"><svg width="14" height="14"><use href="#i-grid"/></svg>Grid <span class="n">38</span></button>
+                  <button aria-pressed="false"><svg width="14" height="14"><use href="#i-flow"/></svg>Flows <span class="n">6</span></button>
+                  <button aria-pressed="false">Notes <span class="n">12</span></button>
+                </div>
+                <div class="row" style="gap:8px"><button class="chip is-on">iPhone 15</button><button class="chip">Pixel 8</button><button class="chip">Desktop</button><button class="chip is-on">Dark</button><button class="chip">Light</button></div>
+              </div></div>
+
+            <div class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">fields</span></div>
+              <div class="win-body stackv" style="gap:16px">
+                <label class="field"><span class="field-label">Note</span><textarea class="textarea" placeholder="What's wrong on this screen?"></textarea></label>
+                <div class="grid g2" style="gap:14px">
+                  <label class="field"><span class="field-label">Screen</span><input class="input" value="checkout/empty" /></label>
+                  <label class="field"><span class="field-label">Glob</span><input class="input is-invalid" value="**/[" /><span class="field-hint bad">Unclosed bracket.</span></label>
+                </div>
+                <div class="row" style="gap:18px">
+                  <label class="check"><input type="checkbox" checked />Ignore anti-aliasing</label>
+                  <label class="check"><input type="radio" name="r" checked />All</label>
+                  <label class="check"><input type="radio" name="r" />Open</label>
+                  <label class="check"><input type="checkbox" class="switch" checked />Auto-advance</label>
+                </div>
+              </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 07 STATUS ============ -->
+      <section class="sec" id="status">
+        <div class="sec-h"><span class="num">07</span><h2 class="rt-display">status</h2></div>
+        <div class="grid g3">
+          <div class="win e2"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">badges</span></div>
+            <div class="win-body stackv">
+              <div class="row" style="gap:8px"><span class="badge good"><svg><use href="#i-check"/></svg>fixed</span><span class="badge warn">changed</span><span class="badge bad">missing</span><span class="badge">same</span><span class="badge accent">new</span><span class="badge lilac">draft</span></div>
+              <p class="rule">Pixel font, uppercase, one word. Ink text on every fill, in both themes.</p>
+            </div></div>
+          <div class="win e2"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">dots · counts</span></div>
+            <div class="win-body stackv">
+              <div class="row" style="gap:16px"><span class="row" style="gap:6px"><span class="dot good"></span>3</span><span class="row" style="gap:6px"><span class="dot warn"></span>2</span><span class="row" style="gap:6px"><span class="dot bad"></span>1</span><span class="row" style="gap:6px"><span class="dot"></span>32</span></div>
+              <p class="rule">Dots for dense summaries (round headers, flow nodes) where a label sits next to them in a legend.</p>
+            </div></div>
+          <div class="win e2"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">keys</span></div>
+            <div class="win-body stackv">
+              <div class="row" style="gap:6px"><span class="kbd">J</span><span class="kbd">K</span><span class="rule">next / prev</span><span class="kbd">⌘</span><span class="kbd">Enter</span><span class="rule">resolve</span></div>
+              <p class="rule">Thick bottom border reads as a keycap.</p>
+            </div></div>
+        </div>
+      </section>
+
+      <!-- ============ 08 FEEDBACK ============ -->
+      <section class="sec" id="feedback">
+        <div class="sec-h"><span class="num">08</span><h2 class="rt-display">feedback</h2></div>
+        <div class="grid g3" style="align-items:start">
+          <div class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">loading</span></div>
+            <div class="win-body stackv" style="gap:18px">
+              <div class="progress" style="--p:62%"><div class="progress-track"><div class="progress-fill"></div></div><span class="progress-label">comparing 24/38</span></div>
+              <div class="progress is-indeterminate"><div class="progress-track"><div class="progress-fill"></div></div><span class="progress-label">Loading...</span></div>
+              <div class="row"><span class="spinner"><i></i><i></i><i></i></span><span class="rule">inline spinner: three blinking pixels</span></div>
+            </div></div>
+
+          <div class="stackv">
+            <div class="toast pop-in"><span class="icon-tile" style="--tile:var(--good-fill)"><svg><use href="#i-check"/></svg></span><div class="toast-text"><b>Round 4 captured</b><span>3 fixed, 1 missing</span></div><button class="btn btn-sm">View</button></div>
+            <div class="toast"><span class="icon-tile" style="--tile:var(--bad-fill)"><svg><use href="#i-warn"/></svg></span><div class="toast-text"><b>Couldn't read 2 files</b><span>shots/settings@3x.png</span></div><button class="btn btn-icon btn-sm btn-ghost" aria-label="Dismiss"><svg><use href="#i-close"/></svg></button></div>
+            <p class="rule">Toasts pop in on a stepped scale. Icon tile carries the state colour; the text says it too.</p>
+          </div>
+
+          <div class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">empty</span></div>
+            <div class="win-body empty">
+              <span class="icon-tile lg round" style="--tile:var(--c-butter)"><svg><use href="#i-ghost"/></svg></span>
+              <h3 class="rt-display">no notes yet</h3>
+              <p>Click anywhere on a screenshot to pin what's wrong. Notes stay open until a new round shows them fixed.</p>
+              <button class="btn btn-primary btn-sm"><svg><use href="#i-pin"/></svg>Add a note</button>
+            </div></div>
+        </div>
+
+        <div class="grid g2" style="align-items:start">
+          <div class="menu" role="menu">
+            <div class="menu-group-label">screen</div>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-pin"/></svg>Add note<span class="menu-meta"><span class="kbd">N</span></span></button>
+            <button class="menu-item is-active" role="menuitem"><svg><use href="#i-compare"/></svg>Compare with round 3<span class="menu-meta"><span class="kbd">C</span></span></button>
+            <button class="menu-item" role="menuitem"><svg><use href="#i-zoom"/></svg>Open full size</button>
+            <div class="menu-sep"></div>
+            <button class="menu-item danger" role="menuitem"><svg><use href="#i-close"/></svg>Mark as removed</button>
+          </div>
+          <p class="rule"><b>Menu.</b> A window without a titlebar. Hover and keyboard-active rows fill butter with an ink outline: the "highlighted icon" look from old desktops. Destructive rows are pink-red text, filled on hover.</p>
+        </div>
+      </section>
+
+      <!-- ============ 09 REVIEW PARTS ============ -->
+      <section class="sec" id="review">
+        <div class="sec-h"><span class="num">09</span><h2 class="rt-display">review parts</h2><p>spyxot-specific pieces.</p></div>
+        <div class="grid g3" style="align-items:start">
+          <div class="stackv">
+            <div class="stack">
+              <div class="sheet"></div><div class="sheet"></div><div class="sheet"></div>
+              <div class="win">
+                <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">checkout/cart</span><span class="badge good">fixed</span></div>
+                <div class="win-body flush rel">
+                  <div class="screen"><div class="s-nav"><i></i><i></i><i></i></div><div class="s-body"><div class="s-h"></div><div class="s-p"></div><div class="s-p w7"></div><div class="s-card"></div><div class="s-btn"></div></div></div>
+                  <span class="mark good" style="left:6%;top:72%;width:40%;height:14%"></span>
+                  <span class="pin good" style="left:46%;top:73%"><span>1</span></span>
+                </div>
+                <div class="win-foot shot-foot"><span class="mono">r4 · 390×844</span><span class="spacer" style="flex:1"></span><span class="row" style="gap:4px"><span class="dot good"></span><span class="mono">1</span></span></div>
+              </div>
+            </div>
+            <p class="rule"><b>Shot.</b> Screenshot in a flush window body on white, path as the title, status badge in the bar, round + size in the foot. Stacked when it has history.</p>
+          </div>
+
+          <div class="stackv">
+            <div class="win">
+              <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">settings/error</span><span class="badge bad">missing</span></div>
+              <div class="win-body flush" style="display:grid;place-items:center;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,var(--chrome) 0 10px,var(--surface) 10px 20px)">
+                <div class="stackv" style="justify-items:center;gap:8px;text-align:center"><span class="icon-tile round" style="--tile:var(--bad-fill)"><svg><use href="#i-ghost"/></svg></span><span class="cap" style="color:var(--text-2)">no screenshot<br />in round 4</span></div>
+              </div>
+              <div class="win-foot shot-foot"><span class="mono">last seen r3</span></div>
+            </div>
+            <p class="rule"><b>Missing shot.</b> Same window, striped chrome body. A missing state is never just a gap: it keeps its slot so it can't hide.</p>
+          </div>
+
+          <div class="stackv">
+            <div class="note is-active"><span class="note-num">1</span><div class="note-head">r2<span class="spacer" style="flex:1"></span><span class="badge good">fixed</span></div><p class="note-text">CTA sits under the home indicator on small phones.</p></div>
+            <div class="note" style="--pin:var(--c-butter)"><span class="note-num">2</span><div class="note-head">r3<span class="spacer" style="flex:1"></span><span class="badge warn">changed</span></div><p class="note-text">Empty cart copy changed. Is the new wording intended?</p></div>
+            <div class="note"><span class="note-num">3</span><div class="note-head">r4<span class="spacer" style="flex:1"></span><span class="badge">open</span></div><p class="note-text">Error state for a declined card is still not captured.</p></div>
+            <p class="rule"><b>Pins &amp; notes.</b> Pin colour = note status. Number matches the list. Pins have a 2px shadow so they float above the shot.</p>
+          </div>
+        </div>
+
+        <div class="win e2"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">rounds</span></div>
+          <div class="win-body row" style="justify-content:space-between">
+            <div class="rounds">
+              <div class="round"><span class="round-node">1</span>08:55</div><span class="round-link"></span>
+              <div class="round"><span class="round-node">2</span>09:12</div><span class="round-link"></span>
+              <div class="round"><span class="round-node">3</span>10:41</div><span class="round-link"></span>
+              <div class="round is-current"><span class="round-node">4</span>now</div>
+            </div>
+            <p class="rule" style="max-width:44ch"><b>Timeline.</b> Rounds are square nodes joined by a dotted ink line, like a file path. The current round fills lilac.</p>
+          </div></div>
+      </section>
+
+      <!-- ============ 10 PUT TOGETHER ============ -->
+      <section class="sec" id="app">
+        <div class="sec-h"><span class="num">10</span><h2 class="rt-display">put together</h2><p>How the review canvas reads with all of it.</p></div>
+        <div class="win app-sketch">
+          <div class="topbar">
+            <span class="brand"><svg><use href="#i-logo"/></svg>spyxot</span>
+            <span class="badge lilac">round 4</span>
+            <div class="seg" role="group" aria-label="View" style="margin-left:12px">
+              <button aria-pressed="true">Grid <span class="n">38</span></button>
+              <button aria-pressed="false">Flows</button>
+            </div>
+            <span style="flex:1"></span>
+            <span class="row" style="gap:10px;font-size:12px"><span class="row" style="gap:5px"><span class="dot good"></span>3</span><span class="row" style="gap:5px"><span class="dot warn"></span>2</span><span class="row" style="gap:5px"><span class="dot bad"></span>1</span></span>
+            <button class="btn btn-sm btn-primary"><svg><use href="#i-camera"/></svg>New round</button>
+          </div>
+          <div class="sketch-main">
+            <div class="sketch-canvas rt-desk">
+              <div class="canvas-shots">
+                <div class="win">
+                  <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">cart</span><span class="badge good">fixed</span></div>
+                  <div class="win-body flush rel"><div class="screen"><div class="s-nav"><i></i><i></i><i></i></div><div class="s-body"><div class="s-h"></div><div class="s-p"></div><div class="s-card"></div><div class="s-btn"></div></div></div><span class="pin good" style="left:40%;top:80%"><span>1</span></span></div>
+                </div>
+                <div class="win is-active">
+                  <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">cart · empty</span><span class="badge warn">changed</span></div>
+                  <div class="win-body flush rel"><div class="screen is-empty"><div class="s-nav"><i></i><i></i><i></i></div><div class="s-body"><div class="s-h"></div></div></div><span class="mark" style="left:10%;top:22%;width:60%;height:14%;border-color:var(--warn);background:rgba(243,242,124,.25)"></span><span class="pin warn is-active" style="left:70%;top:23%"><span>2</span></span></div>
+                </div>
+              </div>
+              <div class="toolbar" role="toolbar" aria-label="Tools">
+                <button class="tbtn is-on" aria-label="Select"><svg><use href="#i-cursor"/></svg></button>
+                <button class="tbtn" aria-label="Pan"><svg><use href="#i-hand"/></svg></button>
+                <span class="toolbar-sep"></span>
+                <button class="tbtn" aria-label="Pin"><svg><use href="#i-pin"/></svg></button>
+                <button class="tbtn" aria-label="Compare"><svg><use href="#i-compare"/></svg></button>
+              </div>
+            </div>
+            <aside class="sketch-panel">
+              <div class="panel-h"><h3>notes</h3><span class="badge">3 open</span></div>
+              <div class="panel-list rt-scroll">
+                <div class="note"><span class="note-num" style="--pin:var(--c-mint)">1</span><div class="note-head">r2<span class="spacer" style="flex:1"></span><span class="badge good">fixed</span></div><p class="note-text">CTA under the home indicator.</p></div>
+                <div class="note is-active" style="--pin:var(--c-butter)"><span class="note-num">2</span><div class="note-head">r3<span class="spacer" style="flex:1"></span><span class="badge warn">changed</span></div><p class="note-text">Empty cart copy changed. Intended?</p></div>
+              </div>
+              <div class="panel-foot">
+                <textarea class="textarea" style="min-height:64px" placeholder="Reply or add a note…"></textarea>
+                <div class="row" style="gap:8px"><button class="btn btn-sm btn-good"><svg><use href="#i-check"/></svg>Resolve</button><span style="flex:1"></span><span class="kbd">⌘</span><span class="kbd">↵</span></div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 11 STICKERS ============ -->
+      <section class="sec" id="stickers">
+        <div class="sec-h"><span class="num">11</span><h2 class="rt-display">icons &amp; stickers</h2></div>
+        <div class="grid g2" style="align-items:start">
+          <div class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">ui icons · 24 grid · 2px</span></div>
+            <div class="win-body stackv">
+              <div class="icons">
+                <span><svg><use href="#i-cursor"/></svg></span><span><svg><use href="#i-hand"/></svg></span><span><svg><use href="#i-pin"/></svg></span><span><svg><use href="#i-box"/></svg></span><span><svg><use href="#i-compare"/></svg></span><span><svg><use href="#i-zoom"/></svg></span><span><svg><use href="#i-grid"/></svg></span><span><svg><use href="#i-flow"/></svg></span><span><svg><use href="#i-camera"/></svg></span><span><svg><use href="#i-warn"/></svg></span><span><svg><use href="#i-ghost"/></svg></span><span><svg><use href="#i-chat"/></svg></span><span><svg><use href="#i-check"/></svg></span><span><svg><use href="#i-close"/></svg></span><span><svg><use href="#i-plus"/></svg></span><span><svg><use href="#i-sun"/></svg></span><span><svg><use href="#i-moon"/></svg></span>
+              </div>
+              <p class="rule">Single colour (<code>currentColor</code>), chunky 2–3px strokes, square ends. UI icons never get pastel fills.</p>
+            </div></div>
+          <div class="win"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">stickers · decoration</span></div>
+            <div class="win-body stackv">
+              <div class="stickers">
+                <div class="sticker"><svg style="color:var(--c-cornflower)"><use href="#i-star8"/></svg><span class="cap">star</span></div>
+                <div class="sticker"><svg style="color:var(--c-hot)"><use href="#i-star4"/></svg><span class="cap">sparkle</span></div>
+                <div class="sticker"><svg style="color:var(--c-butter)"><use href="#i-cross"/></svg><span class="cap">cross</span></div>
+                <div class="sticker"><svg viewBox="0 0 48 40"><use href="#i-folder"/></svg><span class="cap">folder</span></div>
+                <div class="sticker"><svg viewBox="0 0 40 40"><use href="#i-floppy"/></svg><span class="cap">floppy</span></div>
+                <div class="sticker"><svg style="color:var(--c-butter)"><use href="#i-smile"/></svg><span class="cap">zap face</span></div>
+                <div class="sticker"><span class="circle-badge" style="background:var(--c-cornflower)"><svg style="color:var(--c-ink)"><use href="#i-heart"/></svg></span><span class="cap">heart</span></div>
+                <div class="sticker"><span class="circle-badge" style="background:var(--c-bubblegum)"><span class="love">lo<br />ve</span></span><span class="cap">love</span></div>
+                <div class="sticker"><span class="circle-badge" style="background:var(--c-blush)"><svg><use href="#i-mail"/></svg></span><span class="cap">mail</span></div>
+              </div>
+              <p class="rule">Stickers are for empty states, onboarding, the 404 and the README. Never on a screenshot, a note, or anything that's data. Max two per view.</p>
+            </div></div>
+        </div>
+      </section>
+
+      <!-- ============ 12 RULES ============ -->
+      <section class="sec" id="rules">
+        <div class="sec-h"><span class="num">12</span><h2 class="rt-display">do / don't</h2></div>
+        <div class="grid g2">
+          <div class="win dd"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">do.txt</span></div>
+            <div class="win-body"><h3><span class="badge good"><svg><use href="#i-check"/></svg>do</span></h3>
+              <ul>
+                <li>Put every screenshot on <code>--surface</code> white, with nothing over it but pins and marks.</li>
+                <li>Use <code>--ink</code> for every outline and shadow, at 2px.</li>
+                <li>Let the desk gradient show between windows: give windows room, at least 24px apart.</li>
+                <li>Pair each status colour with its word.</li>
+                <li>Keep display type lowercase and short.</li>
+              </ul></div></div>
+          <div class="win dd"><div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">dont.txt</span></div>
+            <div class="win-body"><h3><span class="badge bad"><svg><use href="#i-close"/></svg>don't</span></h3>
+              <ul>
+                <li>No blurred shadows, glows, glass or gradients inside windows.</li>
+                <li>No pastel text on white: pastels are fills, ink is text.</li>
+                <li>No pixel font in sentences or at body sizes, no display font under 18px.</li>
+                <li>No stickers on review surfaces.</li>
+                <li>No more than one primary (cornflower) button per window.</li>
+              </ul></div></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

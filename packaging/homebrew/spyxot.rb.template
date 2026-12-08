@@ -1,0 +1,30 @@
+# Homebrew formula for Spyxot. scripts/install-local.sh fills in a local tarball;
+# a release fills in the npm registry tarball (https://registry.npmjs.org/spyxot/-/spyxot-VERSION.tgz).
+class Spyxot < Formula
+  desc "Every screen of your app, in every state, on one board to review"
+  homepage "https://kishor.design/spyxot"
+  url "@URL@"
+  sha256 "@SHA256@"
+  license "MIT"
+
+  depends_on "node"
+
+  def install
+    system "npm", "install", *std_npm_args
+    bin.install_symlink libexec.glob("bin/*")
+  end
+
+  def caveats
+    <<~EOS
+      Teach Claude Code about Spyxot once:
+        spyxot setup --global
+      Then open Claude Code in your app's folder and say "set up spyxot".
+    EOS
+  end
+
+  test do
+    assert_match "spyxot", shell_output("#{bin}/spyxot --help")
+    (testpath/"review.config.json").write('{"version":1,"capture":{"command":"true"}}')
+    assert_match "Capture: set up, never run", shell_output("#{bin}/spyxot status")
+  end
+end

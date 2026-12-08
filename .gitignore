@@ -1,0 +1,9 @@
+node_modules
+dist
+.tmp
+*.tsbuildinfo
+test/.tmp
+coverage
+.DS_Store
+.playwright-mcp
+test-results
